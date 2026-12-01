@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+[x-cloak] { display: none !important; }
+
+/* ===== Vice City accents (fonts and colors only) ===== */
+body { font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif; }
+.font-display { font-family: 'Bebas Neue', 'Poppins', sans-serif; letter-spacing: 0.05em; font-weight: 400; }
+.font-script { font-family: 'Yellowtail', cursive; font-weight: 400; }
+
+/* Used when there is no photo */
+.sunset { background: linear-gradient(135deg, #3b0a45 0%, #9b1b6a 55%, #f2600c 100%); }
+
+/* White script accent with a soft bloom */
+.sky-script {
+    color: #ffffff;
+    text-shadow:
+        0 0 6px rgba(255, 255, 255, 0.85),
+        0 0 14px rgba(255, 255, 255, 0.55),
+        0 0 28px rgba(255, 255, 255, 0.35),
+        0 0 48px rgba(255, 255, 255, 0.2);
+}
+
+/* Page titles in the header strip */
+.app-header h2 { font-family: 'Bebas Neue', 'Poppins', sans-serif; font-weight: 400; font-size: 1.75rem; letter-spacing: 0.06em; color: #111827; }
+
+/* Existing indigo accents (buttons, links, highlights) become black and grey */
+.bg-indigo-600 { background-color: #111827; }
+.hover\:bg-indigo-700:hover { background-color: #374151; }
+.text-indigo-600, .text-indigo-700 { color: #111827; }
+a.text-indigo-600:hover { text-decoration: underline; }
+.bg-indigo-50 { background-color: #f3f4f6; }
+.border-indigo-400 { border-color: #111827; }
+
+/* Page title for guest pages (no separate header strip) */
+.page-title h2 { font-family: 'Bebas Neue', 'Poppins', sans-serif; font-weight: 400; font-size: 2.25rem; letter-spacing: 0.05em; color: #111827; line-height: 1.1; }
+@media (min-width: 640px) { .page-title h2 { font-size: 3rem; } }
