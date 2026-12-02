@@ -54,7 +54,7 @@
     <div>
         <label class="block text-sm font-medium text-gray-700">ID scan (JPG, PNG or PDF, max 4 MB)</label>
         @if(!empty($guest->id_file))
-            <a href="{{ asset('storage/' . $guest->id_file) }}" target="_blank" class="mt-1 block text-sm text-indigo-600">View current file</a>
+            <a href="{{ Storage::disk('s3')->url($guest->id_file) }}" target="_blank" class="mt-1 block text-sm text-indigo-600">View current file</a>
         @endif
         <input type="file" name="id_file" accept=".jpg,.jpeg,.png,.pdf" class="mt-2 block w-full text-sm">
         @error('id_file')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror

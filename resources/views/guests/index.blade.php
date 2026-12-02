@@ -46,7 +46,7 @@
                                 <td class="px-4 py-3">
                                     {{ $guest->id_type ?? '—' }}
                                     @if($guest->id_file)
-                                        <a href="{{ asset('storage/' . $guest->id_file) }}" target="_blank" class="ml-1 text-indigo-600">View</a>
+                                        <a href="{{ Storage::disk('s3')->url($guest->id_file) }}" target="_blank" class="ml-1 text-indigo-600">View</a>
                                     @endif
                                 </td>
                                 <td class="px-4 py-3">{{ $guest->reservations_count }}</td>

@@ -39,7 +39,7 @@ class GuestController extends Controller
         $data = $this->validated($request);
 
         if ($request->hasFile('id_file')) {
-            $data['id_file'] = $request->file('id_file')->store('guest-ids', 'public');
+            $data['id_file'] = $request->file('id_file')->store('guest-ids', 's3');
         }
 
         Guest::create($data);
@@ -58,9 +58,9 @@ class GuestController extends Controller
 
         if ($request->hasFile('id_file')) {
             if ($guest->id_file) {
-                Storage::disk('public')->delete($guest->id_file);
+                Storage::disk('s3')->delete($guest->id_file);
             }
-            $data['id_file'] = $request->file('id_file')->store('guest-ids', 'public');
+            $data['id_file'] = $request->file('id_file')->store('guest-ids', 's3');
         }
 
         $guest->update($data);
@@ -75,7 +75,7 @@ class GuestController extends Controller
         }
 
         if ($guest->id_file) {
-            Storage::disk('public')->delete($guest->id_file);
+            Storage::disk('s3')->delete($guest->id_file);
         }
 
         $guest->delete();

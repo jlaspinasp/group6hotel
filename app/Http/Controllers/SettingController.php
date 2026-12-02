@@ -35,12 +35,12 @@ class SettingController extends Controller
 
             if ($request->hasFile($key)) {
                 if ($old) {
-                    Storage::disk('public')->delete($old);
+                    Storage::disk('s3')->delete($old);
                 }
-                Setting::put($key, $request->file($key)->store('site', 'public'));
+                Setting::put($key, $request->file($key)->store('site', 's3'));
             } elseif ($request->boolean('remove_' . $key)) {
                 if ($old) {
-                    Storage::disk('public')->delete($old);
+                    Storage::disk('s3')->delete($old);
                 }
                 Setting::put($key, null);
             }

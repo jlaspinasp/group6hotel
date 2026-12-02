@@ -97,7 +97,7 @@
                 @php $image = $type->rooms->first()?->image; @endphp
                 <div class="overflow-hidden rounded-xl border bg-white shadow-sm">
                     @if($image)
-                        <img src="{{ asset('storage/' . $image) }}" alt="{{ $type->name }}" class="h-48 w-full object-cover">
+                        <img src="{{ Storage::disk('s3')->url($image) }}" alt="{{ $type->name }}" class="h-48 w-full object-cover">
                     @else
                         <div class="sunset flex h-48 items-center justify-center">
                             <span class="font-display text-4xl text-white">{{ $type->name }}</span>

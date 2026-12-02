@@ -38,8 +38,8 @@ class Setting extends Model
     {
         $path = self::get($key);
 
-        if ($path && Storage::disk('public')->exists($path)) {
-            return asset('storage/' . $path);
+        if ($path) {
+            return Storage::disk('s3')->url($path);
         }
 
         return file_exists(public_path($fallbackPublicPath)) ? asset($fallbackPublicPath) : null;

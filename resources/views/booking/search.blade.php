@@ -41,7 +41,7 @@
             @forelse($rooms as $room)
                 <div class="overflow-hidden rounded-lg bg-white shadow">
                     @if($room->image)
-                        <img src="{{ asset('storage/' . $room->image) }}" class="h-40 w-full object-cover" alt="Room {{ $room->room_number }}">
+                        <img src="{{ Storage::disk('s3')->url($room->image) }}" class="h-40 w-full object-cover" alt="Room {{ $room->room_number }}">
                     @endif
                     <div class="p-5">
                         <div class="flex items-center justify-between">

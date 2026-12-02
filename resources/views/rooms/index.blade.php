@@ -48,7 +48,7 @@
                             <tr>
                                 <td class="px-4 py-3">
                                     @if($room->image)
-                                        <img src="{{ asset('storage/' . $room->image) }}" class="h-12 w-16 rounded object-cover" alt="">
+                                        <img src="{{ Storage::disk('s3')->url($room->image) }}" class="h-12 w-16 rounded object-cover" alt="">
                                     @else
                                         <span class="text-gray-400">—</span>
                                     @endif

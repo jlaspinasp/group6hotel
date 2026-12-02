@@ -39,7 +39,7 @@
     <div>
         <label class="block text-sm font-medium text-gray-700">Room image (max 10 MB)</label>
         @if(!empty($room->image))
-            <img src="{{ asset('storage/' . $room->image) }}" class="mt-2 h-24 rounded object-cover" alt="">
+            <img src="{{ Storage::disk('s3')->url($room->image) }}" class="mt-2 h-24 rounded object-cover" alt="">
         @endif
         <input type="file" name="image" accept="image/*" class="mt-2 block w-full text-sm">
         @error('image')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror

@@ -36,7 +36,7 @@ class RoomController extends Controller
         $data = $this->validated($request);
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('rooms', 'public');
+            $data['image'] = $request->file('image')->store('rooms', 's3');
         }
 
         Room::create($data);
@@ -58,9 +58,9 @@ class RoomController extends Controller
 
         if ($request->hasFile('image')) {
             if ($room->image) {
-                Storage::disk('public')->delete($room->image);
+                Storage::disk('s3')->delete($room->image);
             }
-            $data['image'] = $request->file('image')->store('rooms', 'public');
+            $data['image'] = $request->file('image')->store('rooms', 's3');
         }
 
         $room->update($data);
@@ -75,7 +75,7 @@ class RoomController extends Controller
         }
 
         if ($room->image) {
-            Storage::disk('public')->delete($room->image);
+            Storage::disk('s3')->delete($room->image);
         }
 
         $room->delete();
