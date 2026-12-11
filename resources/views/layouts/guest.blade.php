@@ -18,7 +18,7 @@
         <div class="auth-bg flex min-h-screen items-center justify-center p-3 sm:p-6">
 
             {{-- Floating rounded card: image on the left, form on the right --}}
-            <div class="flex w-full max-w-6xl overflow-hidden rounded-[2rem] bg-white p-3 shadow-2xl ring-1 ring-black/5 lg:min-h-[640px]">
+            <div class="flex w-full max-w-6xl overflow-hidden rounded-[2rem] bg-white p-3 border border-gray-200 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.25)] lg:min-h-[640px]">
 
                 {{-- Image panel (hidden on small screens) --}}
                 <div class="sunset relative isolate hidden w-1/2 flex-col justify-between overflow-hidden rounded-3xl p-10 lg:flex">
