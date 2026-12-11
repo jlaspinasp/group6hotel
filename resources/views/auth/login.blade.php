@@ -1,4 +1,9 @@
 <x-guest-layout>
+    <div class="mb-8">
+        <h2 class="text-2xl font-semibold text-gray-900">{{ __('Login') }}</h2>
+        <p class="mt-1 text-sm text-gray-500">{{ __('Enter your credentials to log in') }}</p>
+    </div>
+
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
