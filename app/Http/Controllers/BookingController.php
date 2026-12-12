@@ -133,7 +133,7 @@ class BookingController extends Controller
         }
 
         $reservation = DB::transaction(function () use ($data, $room, $account) {
-            // Lock the room row so two visitors can't book it at the same moment
+            // double booking prevention
             Room::whereKey($room->id)->lockForUpdate()->first();
 
             $available = Room::whereKey($room->id)
