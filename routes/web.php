@@ -89,7 +89,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
 // Registered guests only
 Route::middleware(['auth', 'role:guest'])->prefix('portal')->name('portal.')->group(function () {
-    Route::redirect('rooms', '/book')->name('rooms');   // booking now lives at /book
+    Route::redirect('rooms', '/book')->name('rooms');
     Route::get('reservations', [GuestPortalController::class, 'reservations'])->name('reservations');
     Route::patch('reservations/{reservation}/cancel', [GuestPortalController::class, 'cancel'])->name('cancel');
     Route::get('bills/{invoice}', [GuestPortalController::class, 'bill'])->name('bill');
